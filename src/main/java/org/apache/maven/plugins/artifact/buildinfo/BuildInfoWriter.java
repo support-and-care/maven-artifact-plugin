@@ -235,8 +235,9 @@ class BuildInfoWriter {
                 // ignore consumer pom
                 continue;
             }
-            if (attached.getExtension().endsWith(".asc")) {
-                // ignore pgp signatures
+            if (attached.getExtension().endsWith(".asc")
+                    || attached.getExtension().endsWith("buildinfo")) {
+                // ignore pgp signatures and buildinfo files
                 continue;
             }
             if (ignoreJavadoc && "javadoc".equals(attached.getClassifier())) {

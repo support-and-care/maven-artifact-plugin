@@ -181,7 +181,9 @@ public abstract class AbstractBuildinfoMojo extends AbstractMojo {
             }
             // if multi-module build, generate (aggregate) buildinfo only in last module
             MavenProject last = getLastProject();
-            if (project != last) {
+            if (session.getTopLevelProject().equals(project)) {
+                execute(null);
+            } else if (project != last) {
                 skip(last);
                 return;
             }
